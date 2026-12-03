@@ -2666,3 +2666,621 @@ body.motion-paused *:before {
 	color: #E8C468;
 	font-weight: 700;
 }
+
+/* ─── Standout Sponsor [SOL] Menu Buttons (Imperial Obsidian & Liquid Gold) ─── */
+@keyframes sponsorSolShimmer {
+	0% {
+		transform: translateX(-140%) skewX(-24deg);
+	}
+	42% {
+		transform: translateX(220%) skewX(-24deg);
+	}
+	100% {
+		transform: translateX(220%) skewX(-24deg);
+	}
+}
+
+.sponsor-sol-btn {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	isolation: isolate;
+	border-radius: 999px;
+	border: 1px solid rgba(232, 196, 104, 0.36);
+	background: linear-gradient(
+		135deg,
+		rgba(45, 212, 191, 0.14) 0%,
+		rgba(22, 26, 38, 0.94) 52%,
+		rgba(232, 196, 104, 0.18) 100%
+	);
+	color: var(--text);
+	font-family: var(--body);
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+	box-shadow:
+		0 4px 14px rgba(0, 0, 0, 0.36),
+		inset 0 1px 0 rgba(245, 242, 235, 0.08);
+	transition:
+		transform 0.16s ease,
+		border-color 0.16s ease,
+		box-shadow 0.16s ease,
+		background 0.16s ease;
+}
+
+.sponsor-sol-btn::after {
+	content: '';
+	position: absolute;
+	inset: -2px auto -2px 0;
+	width: 46%;
+	background: linear-gradient(
+		90deg,
+		rgba(255, 255, 255, 0) 0%,
+		rgba(255, 255, 255, 0.24) 50%,
+		rgba(255, 255, 255, 0) 100%
+	);
+	transform: translateX(-140%) skewX(-24deg);
+	animation: sponsorSolShimmer 3.6s ease-in-out infinite;
+	pointer-events: none;
+	z-index: 1;
+}
+
+.sponsor-sol-btn:hover {
+	transform: translateY(-1px);
+	border-color: var(--lime);
+	box-shadow:
+		0 8px 22px rgba(232, 196, 104, 0.22),
+		0 0 0 1px rgba(45, 212, 191, 0.28);
+}
+
+.sponsor-sol-btn:active {
+	transform: translateY(0);
+}
+
+.sponsor-sol-inner {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+}
+
+.sponsor-sol-mark {
+	display: block;
+	flex-shrink: 0;
+}
+
+.sponsor-sol-label {
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: var(--text);
+}
+
+.sponsor-sol-pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 2px 7px;
+	border-radius: 999px;
+	border: 1px solid rgba(45, 212, 191, 0.42);
+	background: linear-gradient(135deg, rgba(45, 212, 191, 0.2), rgba(232, 196, 104, 0.22));
+	color: var(--lime);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1.25;
+}
+
+.sponsor-sol-btn--topbar {
+	height: 32px;
+	padding: 0 10px 0 11px;
+}
+
+.sponsor-sol-btn--sidebar {
+	width: 100%;
+	padding: 10px 14px;
+	margin-bottom: 8px;
+	border-radius: 10px;
+}
+
+.sponsor-sol-btn--sidebar .sponsor-sol-label {
+	font-size: 13px;
+}
+
+@media (max-width: 640px) {
+	.sponsor-sol-btn--topbar {
+		height: 28px;
+		padding: 0 8px;
+	}
+	.sponsor-sol-btn--topbar .sponsor-sol-inner {
+		gap: 5px;
+	}
+	.sponsor-sol-btn--topbar .sponsor-sol-label {
+		font-size: 11px;
+	}
+	.sponsor-sol-btn--topbar .sponsor-sol-pill {
+		padding: 1px 5px;
+		font-size: 9px;
+	}
+}
+
+/* ─── Split-Pane Solana Sponsorship & Contribution Verification Modal ───────── */
+@keyframes solanaDialogIn {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+dialog.solana-dialog {
+	width: min(860px, calc(100vw - 24px));
+	max-width: 860px;
+	max-height: calc(100dvh - 28px);
+	padding: 0;
+	overflow: hidden;
+	margin: auto;
+	border: 1px solid rgba(232, 196, 104, 0.28);
+	border-radius: 16px;
+	background: var(--panel);
+	color: var(--text);
+	box-shadow:
+		0 36px 120px rgba(0, 0, 0, 0.78),
+		0 0 0 1px rgba(45, 212, 191, 0.12);
+}
+
+dialog.solana-dialog[open] {
+	display: flex;
+	flex-direction: column;
+	animation: solanaDialogIn 200ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+dialog.solana-dialog::backdrop {
+	background: rgba(5, 6, 10, 0.78);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
+.solana-dialog-shell {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100dvh - 28px);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.solana-close-btn {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	z-index: 4;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: var(--raised);
+	color: var(--muted);
+}
+
+.solana-close-btn:hover {
+	border-color: var(--lime);
+	color: var(--text);
+}
+
+.solana-split-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+	.solana-split-grid {
+		grid-template-columns: minmax(250px, 290px) minmax(0, 1fr);
+	}
+}
+
+.solana-qr-pane {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
+	padding: 28px 22px 24px;
+	background:
+		radial-gradient(circle at 20% 15%, rgba(45, 212, 191, 0.14), transparent 55%),
+		radial-gradient(circle at 85% 88%, rgba(232, 196, 104, 0.16), transparent 55%),
+		#090B12;
+	border-bottom: 1px solid var(--border);
+	text-align: center;
+}
+
+@media (min-width: 760px) {
+	.solana-qr-pane {
+		border-bottom: none;
+		border-right: 1px solid var(--border);
+		padding: 32px 24px;
+	}
+}
+
+.solana-network-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 6px 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(232, 196, 104, 0.36);
+	background: linear-gradient(135deg, rgba(45, 212, 191, 0.12), rgba(232, 196, 104, 0.14));
+	color: var(--lime);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+}
+
+.solana-qr-frame {
+	padding: 14px;
+	border-radius: 14px;
+	background: #ffffff;
+	border: 1px solid rgba(232, 196, 104, 0.45);
+	box-shadow:
+		0 16px 36px rgba(0, 0, 0, 0.48),
+		0 0 0 4px rgba(45, 212, 191, 0.1);
+}
+
+.solana-qr-img {
+	display: block;
+	width: 204px;
+	height: 204px;
+	max-width: 100%;
+	object-fit: contain;
+	border-radius: 6px;
+}
+
+.solana-qr-caption {
+	margin: 0;
+	max-width: 230px;
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--muted);
+}
+
+.solana-info-pane {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+	padding: 24px 20px 22px;
+}
+
+@media (min-width: 760px) {
+	.solana-info-pane {
+		padding: 28px 28px 26px;
+	}
+}
+
+.solana-header-copy {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding-right: 36px;
+}
+
+.solana-eyebrow {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 10.5px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--coral);
+}
+
+dialog.solana-dialog .solana-headline {
+	margin: 0;
+	font-family: var(--display);
+	font-size: 21px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	color: var(--text);
+}
+
+.solana-lead {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.55;
+	color: var(--muted);
+}
+
+.solana-wallet-box {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	background: var(--raised);
+}
+
+.solana-wallet-box-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+.solana-wallet-box-label {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.solana-verified-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	border: 1px solid rgba(52, 211, 153, 0.36);
+	background: rgba(52, 211, 153, 0.12);
+	color: #34D399;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+}
+
+.solana-wallet-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.solana-wallet-address {
+	flex: 1 1 220px;
+	min-width: 0;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: #090B11;
+	border: 1px solid var(--border);
+	color: var(--lime);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11.5px;
+	font-weight: 600;
+	word-break: break-all;
+	line-height: 1.4;
+}
+
+.solana-copy-btn {
+	min-height: 34px;
+	padding: 0 13px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: #0B0D15;
+	color: var(--text);
+	font-size: 12px;
+	font-weight: 600;
+	flex-shrink: 0;
+	transition:
+		border-color 0.15s ease,
+		color 0.15s ease,
+		background 0.15s ease;
+}
+
+.solana-copy-btn:hover {
+	border-color: var(--coral);
+	color: var(--coral);
+}
+
+.solana-copy-btn.is-copied {
+	border-color: #34D399;
+	background: rgba(52, 211, 153, 0.14);
+	color: #34D399;
+}
+
+.solana-actions-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+}
+
+@media (min-width: 520px) {
+	.solana-actions-row {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.solana-action-primary,
+.solana-action-secondary {
+	min-height: 40px;
+	justify-content: center;
+	text-align: center;
+	font-size: 12.5px;
+}
+
+.solana-steps-card {
+	padding: 14px;
+	border-radius: 12px;
+	border: 1px solid var(--border);
+	background: var(--raised);
+}
+
+.solana-steps-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 11px;
+}
+
+.solana-step-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.solana-step-tag {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	color: var(--coral);
+}
+
+.solana-step-desc {
+	font-size: 12px;
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.solana-proof-form {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin-top: 6px;
+}
+
+.solana-form-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 8px;
+}
+
+@media (min-width: 540px) {
+	.solana-form-grid {
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+	}
+}
+
+.solana-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.solana-field-label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.solana-input {
+	width: 100%;
+	min-height: 36px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	border: 1px solid #2D3244;
+	background: #090B11;
+	color: var(--text);
+	font-size: 12px;
+	outline: none;
+	transition:
+		border-color 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.solana-input--mono {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11.5px;
+}
+
+.solana-input:focus {
+	border-color: var(--lime);
+	box-shadow: 0 0 0 3px rgba(232, 196, 104, 0.16);
+}
+
+.solana-tx-preview {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 10px;
+	border-radius: 8px;
+	border: 1px solid rgba(45, 212, 191, 0.32);
+	background: rgba(45, 212, 191, 0.08);
+	font-size: 11px;
+}
+
+.solana-tx-preview-label {
+	font-weight: 700;
+	color: var(--coral);
+}
+
+.solana-tx-preview-link {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 11px;
+	color: var(--text);
+	text-decoration: underline;
+	word-break: break-all;
+}
+
+.solana-tx-preview-link:hover {
+	color: var(--lime);
+}
+
+.solana-form-error {
+	margin: 0;
+	padding: 7px 10px;
+	border-radius: 8px;
+	border: 1px solid rgba(248, 113, 113, 0.35);
+	background: rgba(248, 113, 113, 0.12);
+	color: #F87171;
+	font-size: 11.5px;
+	font-weight: 600;
+}
+
+.solana-submit-btn {
+	min-height: 38px;
+	width: 100%;
+	justify-content: center;
+	border: 1px solid rgba(232, 196, 104, 0.42);
+	background: linear-gradient(135deg, rgba(232, 196, 104, 0.16), rgba(45, 212, 191, 0.14));
+	color: var(--text);
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+.solana-submit-btn:hover {
+	border-color: var(--lime);
+	background: linear-gradient(135deg, rgba(232, 196, 104, 0.26), rgba(45, 212, 191, 0.22));
+	transform: translateY(-1px);
+	box-shadow: 0 6px 18px rgba(232, 196, 104, 0.16);
+}
+
+body.motion-paused .sponsor-sol-btn::after {
+	animation: none;
+	display: none;
+}
+
+@media (max-width: 640px) {
+	dialog.solana-dialog {
+		padding: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sponsor-sol-btn::after {
+		animation: none;
+		display: none;
+	}
+	dialog.solana-dialog[open] {
+		animation: none;
+	}
+}
